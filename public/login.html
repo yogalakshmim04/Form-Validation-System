@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f0f1a;
+      color: #f1f5f9;
+      min-height: 100vh;
+    }
+    nav {
+      background: #1a1a26;
+      border-bottom: 1px solid #2a2a3e;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo { font-size: 15px; font-weight: 800; color: #7c3aed; }
+    .nav-links { display: flex; gap: 12px; align-items: center; }
+    .nav-links a {
+      font-size: 13px;
+      color: #94a3b8;
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      transition: all .2s;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: #f1f5f9; background: #2a2a3e; }
+    .nav-links a.active {
+      background: rgba(124,58,237,.15);
+      color: #a78bfa;
+      border: 1px solid rgba(124,58,237,.3);
+    }
+    .main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+    }
+    .container {
+      background: #1a1a26;
+      border: 1px solid #2a2a3e;
+      border-radius: 16px;
+      padding: 40px;
+      width: 100%;
+      max-width: 420px;
+    }
+    h2 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+    .sub { font-size: 13px; color: #64748b; margin-bottom: 28px; }
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      background: #0f0f1a;
+      border: 1.5px solid #2a2a3e;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: #f1f5f9;
+      outline: none;
+      transition: border-color .2s;
+      font-family: inherit;
+    }
+    .field input:focus { border-color: #7c3aed; }
+    .field input.invalid { border-color: #ef4444; }
+    .hint { font-size: 11px; margin-top: 5px; min-height: 16px; }
+    .hint.err  { color: #ef4444; }
+    .hint.ok   { color: #10b981; }
+    .hint.info { color: #64748b; }
+    .btn {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: opacity .2s, transform .15s;
+      font-family: inherit;
+    }
+    .btn:hover { opacity: .9; transform: translateY(-1px); }
+    .btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+    .msg-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+    }
+    .msg-box.error {
+      background: rgba(239,68,68,.15);
+      border: 1px solid rgba(239,68,68,.4);
+      color: #fca5a5;
+    }
+
+    /* Welcome Popup */
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.7);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+    .popup-overlay.show { display: flex; }
+    .popup {
+      background: #1a1a26;
+      border: 1px solid #2a2a3e;
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      max-width: 340px;
+      width: 90%;
+      animation: popIn .3s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(.8); opacity: 0; }
+      to   { transform: scale(1);  opacity: 1; }
+    }
+    .popup .wave { font-size: 48px; margin-bottom: 16px; }
+    .popup h3 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+    .popup .welcome-name { color: #7c3aed; }
+    .popup p { font-size: 13px; color: #64748b; margin-bottom: 24px; }
+    .popup .go-btn {
+      display: inline-block;
+      padding: 10px 28px;
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      color: #fff;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: opacity .2s;
+    }
+    .popup .go-btn:hover { opacity: .9; }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="nav-logo">⚡LOGIN PAGE</div>
+  <div class="nav-links">
+    <a href="/index.html">Register</a>
+    <a href="/login.html" class="active">Login</a>
+  </div>
+</nav>
+
+<!-- Welcome Popup -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup">
+    <div class="wave">👋</div>
+    <h3>Welcome back, <span class="welcome-name" id="welcomeName">—</span>!</h3>
+    <p>You have successfully logged in.</p>
+    <button class="go-btn" onclick="goToProfile()">View Profile →</button>
+  </div>
+</div>
+
+<div class="main">
+<div class="container">
+  <h2>Welcome Back 👋</h2>
+  <p class="sub">Login to your account</p>
+
+  <div class="field">
+    <label>Email *</label>
+    <input type="email" id="email" placeholder="you@example.com"
+      oninput="validateField(this,'email')"
+      onblur="validateField(this,'email')"/>
+    <div class="hint info" id="email-hint">Enter registered email</div>
+  </div>
+
+  <div class="field">
+    <label>Password *</label>
+    <input type="password" id="password" placeholder="Your password"
+      oninput="validateField(this,'password')"
+      onblur="validateField(this,'password')"/>
+    <div class="hint info" id="password-hint">Enter your password</div>
+  </div>
+
+  <button class="btn" id="loginBtn" onclick="handleLogin()">
+    🔐 Login
+  </button>
+
+  <div class="msg-box error" id="msgBox"></div>
+</div>
+</div>
+
+<script>
+  let loggedUser = null;
+
+  function validateField(el, type) {
+    const val = el.value.trim();
+    const hint = document.getElementById(el.id + '-hint');
+    if (type === 'email') {
+      if (!val) { setErr(el, hint, 'Email required'); return false; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) { setErr(el, hint, 'Invalid email'); return false; }
+      el.classList.remove('invalid'); hint.textContent = '✓ Valid email'; hint.className = 'hint ok'; return true;
+    }
+    if (type === 'password') {
+      if (!val) { setErr(el, hint, 'Password required'); return false; }
+      el.classList.remove('invalid'); hint.textContent = '✓ OK'; hint.className = 'hint ok'; return true;
+    }
+    return true;
+  }
+
+  function setErr(el, hint, msg) {
+    el.classList.add('invalid');
+    hint.textContent = msg;
+    hint.className = 'hint err';
+  }
+
+  async function handleLogin() {
+    const emailEl = document.getElementById('email');
+    const passEl  = document.getElementById('password');
+    const v1 = validateField(emailEl, 'email');
+    const v2 = validateField(passEl, 'password');
+    if (!v1 || !v2) return;
+
+    const btn = document.getElementById('loginBtn');
+    btn.disabled = true;
+    btn.textContent = '⏳ Logging in...';
+
+    try {
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: emailEl.value.trim(),
+          password: passEl.value
+        })
+      });
+      const result = await res.json();
+
+      if (result.success) {
+        loggedUser = result.user;
+        localStorage.setItem('loggedUser', JSON.stringify(result.user));
+        // Welcome popup காட்டு
+        document.getElementById('welcomeName').textContent = result.user.firstName;
+        document.getElementById('popupOverlay').classList.add('show');
+      } else {
+        const box = document.getElementById('msgBox');
+        box.textContent = '❌ ' + result.message;
+        box.style.display = 'block';
+      }
+    } catch (err) {
+      const box = document.getElementById('msgBox');
+      box.textContent = '❌ Server not reachable. Run: node server/server.js';
+      box.style.display = 'block';
+    }
+
+    btn.disabled = false;
+    btn.textContent = '🔐 Login';
+  }
+
+  function goToProfile() {
+    window.location.href = '/profile.html';
+  }
+</script>
+</body>
+</html>

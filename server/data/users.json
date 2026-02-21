@@ -1,0 +1,46 @@
+[
+  {
+    "id": "usr_biozc1ax",
+    "firstName": "yoga",
+    "lastName": "lakshmi",
+    "email": "yoga@gmail.com",
+    "username": "yoga",
+    "role": "student",
+    "dob": "2004-11-15",
+    "password": "Yoha@2004",
+    "createdAt": "2026-02-14T12:38:11.946Z"
+  },
+  {
+    "id": "usr_ljsoe2li",
+    "firstName": "arjun",
+    "lastName": "krishna",
+    "email": "ganga@gmail.com",
+    "username": "krishna",
+    "role": "student",
+    "dob": "2004-11-15",
+    "password": "Yoga@2004",
+    "createdAt": "2026-02-14T12:50:22.386Z"
+  },
+  {
+    "id": "usr_q5j4h57e",
+    "firstName": "karthik",
+    "lastName": "kumar",
+    "email": "kumar@gmail.com",
+    "username": "karthik",
+    "role": "developer",
+    "dob": "2004-11-15",
+    "password": "Karthick",
+    "createdAt": "2026-02-14T12:52:59.425Z"
+  },
+  {
+    "id": "usr_ik4g00d2",
+    "firstName": "john",
+    "lastName": "doe",
+    "email": "johndoe@gmail.com",
+    "username": "john",
+    "role": "student",
+    "dob": "2001-12-12",
+    "password": "John@2004",
+    "createdAt": "2026-02-21T11:57:52.996Z"
+  }
+]

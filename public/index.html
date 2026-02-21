@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f0f1a;
+      color: #f1f5f9;
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    nav {
+      background: #1a1a26;
+      border-bottom: 1px solid #2a2a3e;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo { font-size: 15px; font-weight: 800; color: #7c3aed; }
+    .nav-links { display: flex; gap: 12px; align-items: center; }
+    .nav-links a {
+      font-size: 13px;
+      color: #94a3b8;
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      transition: all .2s;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: #f1f5f9; background: #2a2a3e; }
+    .nav-links a.active {
+      background: rgba(124,58,237,.15);
+      color: #a78bfa;
+      border: 1px solid rgba(124,58,237,.3);
+    }
+
+    /* Main */
+    .main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .container {
+      background: #1a1a26;
+      border: 1px solid #2a2a3e;
+      border-radius: 16px;
+      padding: 40px;
+      width: 100%;
+      max-width: 480px;
+    }
+    h2 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+    .sub { font-size: 13px; color: #64748b; margin-bottom: 28px; }
+
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 6px;
+    }
+    .field input,
+    .field select {
+      width: 100%;
+      background: #0f0f1a;
+      border: 1.5px solid #2a2a3e;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: #f1f5f9;
+      outline: none;
+      transition: border-color .2s;
+      font-family: inherit;
+    }
+    .field input:focus,
+    .field select:focus { border-color: #7c3aed; }
+    .field input.valid   { border-color: #10b981; }
+    .field input.invalid,
+    .field select.invalid { border-color: #ef4444; }
+    .hint { font-size: 11px; margin-top: 5px; min-height: 16px; }
+    .hint.ok   { color: #10b981; }
+    .hint.err  { color: #ef4444; }
+    .hint.info { color: #64748b; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: opacity .2s, transform .15s;
+      font-family: inherit;
+    }
+    .btn:hover { opacity: .9; transform: translateY(-1px); }
+    .btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+    /* Success Box */
+    .success-box {
+      display: none;
+      margin-top: 20px;
+      background: rgba(16,185,129,.1);
+      border: 1px solid rgba(16,185,129,.3);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .success-box .tick { font-size: 32px; margin-bottom: 8px; }
+    .success-box h3 { font-size: 16px; font-weight: 800; color: #10b981; margin-bottom: 6px; }
+    .success-box .id-label { font-size: 11px; color: #64748b; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .5px; }
+    .success-box .id-value {
+      font-size: 15px;
+      font-family: monospace;
+      color: #06b6d4;
+      font-weight: 700;
+      background: #0f0f1a;
+      border: 1px solid #2a2a3e;
+      border-radius: 8px;
+      padding: 10px 16px;
+      display: inline-block;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+    .success-box .login-link {
+      display: inline-block;
+      padding: 8px 20px;
+      background: rgba(124,58,237,.15);
+      border: 1px solid rgba(124,58,237,.3);
+      border-radius: 8px;
+      color: #a78bfa;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background .2s;
+    }
+    .success-box .login-link:hover { background: rgba(124,58,237,.25); }
+
+    .msg-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+    }
+    .msg-box.error {
+      background: rgba(239,68,68,.15);
+      border: 1px solid rgba(239,68,68,.4);
+      color: #fca5a5;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="nav-logo">⚡USER REGISTRATION</div>
+  <div class="nav-links">
+    <a href="/index.html" class="active">Register</a>
+    <a href="/login.html">Login</a>
+  </div>
+</nav>
+
+<div class="main">
+<div class="container">
+  <h2>Create Account</h2>
+  <p class="sub">Fill in the details to register</p>
+
+  <div class="field-row">
+    <div class="field">
+      <label>First Name *</label>
+      <input type="text" id="firstName" placeholder="Arjun"
+        oninput="validate(this,'name')" onblur="validate(this,'name')"/>
+      <div class="hint info" id="firstName-hint">Min 2 letters</div>
+    </div>
+    <div class="field">
+      <label>Last Name *</label>
+      <input type="text" id="lastName" placeholder="Kumar"
+        oninput="validate(this,'name')" onblur="validate(this,'name')"/>
+      <div class="hint info" id="lastName-hint">Min 2 letters</div>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Email *</label>
+    <input type="email" id="email" placeholder="you@example.com"
+      oninput="validate(this,'email')" onblur="validate(this,'email')"/>
+    <div class="hint info" id="email-hint">Valid email required</div>
+  </div>
+
+  <div class="field">
+    <label>Username *</label>
+    <input type="text" id="username" placeholder="cool_username"
+      oninput="validate(this,'username')" onblur="validate(this,'username')"/>
+    <div class="hint info" id="username-hint">4-20 chars, letters/numbers/_</div>
+  </div>
+
+  <div class="field">
+    <label>Role *</label>
+    <select id="role" onchange="validate(this,'select')">
+      <option value="">-- Select Role --</option>
+      <option value="student">Student</option>
+      <option value="developer">Developer</option>
+      <option value="designer">Designer</option>
+      <option value="other">Other</option>
+    </select>
+    <div class="hint info" id="role-hint">Select your role</div>
+  </div>
+
+  <div class="field">
+    <label>Date of Birth *</label>
+    <input type="date" id="dob"
+      onchange="validate(this,'dob')" onblur="validate(this,'dob')"/>
+    <div class="hint info" id="dob-hint">Must be 18+</div>
+  </div>
+
+  <div class="field">
+    <label>Password *</label>
+    <input type="password" id="password" placeholder="Min 8 characters"
+      oninput="validate(this,'password')" onblur="validate(this,'password')"/>
+    <div class="hint info" id="password-hint">Min 8 characters</div>
+  </div>
+
+  <button class="btn" id="submitBtn" onclick="handleSubmit()">
+    🚀 Register
+  </button>
+
+  <!-- Error Box -->
+  <div class="msg-box error" id="msgBox"></div>
+
+  <!-- Success Box -->
+  <div class="success-box" id="successBox">
+    <div class="tick">🎉</div>
+    <h3>Account Created!</h3>
+    <div class="id-label">Your User ID</div>
+    <div class="id-value" id="createdId">—</div>
+    <br/>
+    <a href="/login.html" class="login-link">→ Go to Login</a>
+  </div>
+</div>
+</div>
+
+<script>
+  function validate(el, type) {
+    const val = el.value.trim();
+    const hint = document.getElementById(el.id + '-hint');
+    if (type === 'name') {
+      if (!val || val.length < 2) { setErr(el, hint, 'Min 2 characters'); return false; }
+      if (!/^[A-Za-z\s]{2,}$/.test(val)) { setErr(el, hint, 'Letters only'); return false; }
+      setOk(el, hint, '✓ Looks good'); return true;
+    }
+    if (type === 'email') {
+      if (!val) { setErr(el, hint, 'Email required'); return false; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) { setErr(el, hint, 'Invalid email'); return false; }
+      setOk(el, hint, '✓ Valid email'); return true;
+    }
+    if (type === 'username') {
+      if (!val) { setErr(el, hint, 'Username required'); return false; }
+      if (!/^[a-zA-Z0-9_]{4,20}$/.test(val)) { setErr(el, hint, '4-20 chars only'); return false; }
+      setOk(el, hint, '✓ Good username'); return true;
+    }
+    if (type === 'select') {
+      if (!el.value) { el.classList.add('invalid'); document.getElementById('role-hint').textContent = 'Please select role'; document.getElementById('role-hint').className = 'hint err'; return false; }
+      el.classList.remove('invalid'); document.getElementById('role-hint').textContent = '✓ Role selected'; document.getElementById('role-hint').className = 'hint ok'; return true;
+    }
+    if (type === 'dob') {
+      if (!val) { setErr(el, hint, 'DOB required'); return false; }
+      const age = Math.floor((new Date() - new Date(val)) / 3.156e10);
+      if (age < 18) { setErr(el, hint, `Must be 18+ (you are ${age})`); return false; }
+      setOk(el, hint, `✓ Age: ${age} years`); return true;
+    }
+    if (type === 'password') {
+      if (!val || val.length < 8) { setErr(el, hint, 'Min 8 characters'); return false; }
+      setOk(el, hint, '✓ Password OK'); return true;
+    }
+    return true;
+  }
+
+  function setOk(el, hint, msg) {
+    el.classList.remove('invalid'); el.classList.add('valid');
+    hint.textContent = msg; hint.className = 'hint ok';
+  }
+  function setErr(el, hint, msg) {
+    el.classList.remove('valid'); el.classList.add('invalid');
+    hint.textContent = msg; hint.className = 'hint err';
+  }
+
+  async function handleSubmit() {
+    const fields = [
+      {id:'firstName',type:'name'},{id:'lastName',type:'name'},
+      {id:'email',type:'email'},{id:'username',type:'username'},
+      {id:'role',type:'select'},{id:'dob',type:'dob'},
+      {id:'password',type:'password'},
+    ];
+    let valid = true;
+    for (const f of fields) {
+      if (!validate(document.getElementById(f.id), f.type)) valid = false;
+    }
+    if (!valid) {
+      showErr('Fix all errors first!');
+      return;
+    }
+
+    const data = {
+      firstName: document.getElementById('firstName').value.trim(),
+      lastName:  document.getElementById('lastName').value.trim(),
+      email:     document.getElementById('email').value.trim(),
+      username:  document.getElementById('username').value.trim(),
+      role:      document.getElementById('role').value,
+      dob:       document.getElementById('dob').value,
+      password:  document.getElementById('password').value,
+    };
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = '⏳ Registering...';
+
+    try {
+      const res  = await fetch('/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const result = await res.json();
+
+      if (result.success) {
+        // Success box காட்டு
+        document.getElementById('createdId').textContent = result.userId;
+        document.getElementById('successBox').style.display = 'block';
+        document.getElementById('msgBox').style.display = 'none';
+      } else {
+        showErr(result.errors.join(', '));
+      }
+    } catch (err) {
+      showErr('Server not reachable. Run: node server/server.js');
+    }
+
+    btn.disabled = false;
+    btn.textContent = '🚀 Register';
+  }
+
+  function showErr(msg) {
+    const box = document.getElementById('msgBox');
+    box.className = 'msg-box error';
+    box.textContent = '❌ ' + msg;
+    box.style.display = 'block';
+  }
+</script>
+</body>
+</html>

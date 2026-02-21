@@ -1,0 +1,133 @@
+# Form Validation System
+
+A full-stack web application demonstrating inline styles, client-side validation, server-side validation, and temporary JSON file storage.
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | HTML, CSS, Vanilla JavaScript |
+| Backend | Node.js, Express.js |
+| Storage | JSON File (temporary) |
+
+---
+
+## Project Structure
+```
+task2-project/
+│
+├── public/
+│   ├── index.html        # Register page
+│   ├── login.html        # Login page
+│   └── profile.html      # User profile page
+│
+├── server/
+│   ├── server.js         # Express server entry point
+│   ├── routes/
+│   │   ├── register.js   # POST /api/register
+│   │   └── login.js      # POST /api/login
+│   ├── middleware/
+│   │   └── validate.js   # Server-side validation logic
+│   └── data/
+│       └── users.json    # Temporary user storage
+│
+├── package.json
+└── README.md
+```
+
+---
+
+## Features
+
+### Register Page
+- Client-side validation for name, email, username, date of birth, password and role
+- Server-side validation for duplicate email, duplicate username and age check
+- User ID displayed after successful registration
+
+### Login Page
+- Email and password validation
+- Welcome popup after successful login
+- Redirects to profile page automatically
+
+### Profile Page
+- Displays logged-in user details
+- Shows User ID with copy button
+- Navbar displays username
+- Logout functionality
+
+---
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | /api/register | Register new user |
+| POST | /api/login | Login existing user |
+
+---
+
+## Validation Rules
+
+### Client-Side
+- First / Last Name — Letters only, minimum 2 characters
+- Email — Valid email format required
+- Username — 4 to 20 characters, letters, numbers and underscore only
+- Date of Birth — Must be 18 years or older
+- Password — Minimum 8 characters
+- Role — Must be selected
+
+### Server-Side
+- All client rules are re-validated on the server
+- Duplicate email check
+- Duplicate username check
+- Age verification (18+)
+
+---
+
+## Getting Started ( how to run !)
+
+### 1. Install Dependencies
+```bash
+npm install
+```
+
+### 2. Start Server
+```bash
+node server/server.js
+```
+
+### 3. Open Browser
+```
+http://localhost:3000
+```
+
+---
+
+## Data Storage
+
+Validated user data is stored in `server/data/users.json`:
+```json
+[
+  {
+    "id": "usr_biozc1ax",
+    "firstName": "Arjun",
+    "lastName": "Kumar",
+    "email": "arjun@example.com",
+    "username": "arjun_dev",
+    "role": "developer",
+    "dob": "2000-01-15",
+    "createdAt": "2026-02-14T10:30:00.000Z"
+  }
+]
+```
+
+---
+
+## Notes
+
+- Password is stored as plain text for demo purposes only
+- In production, use bcrypt for password hashing
+- JSON file storage is temporary, use a real database for production
+- localStorage is used to maintain login session
